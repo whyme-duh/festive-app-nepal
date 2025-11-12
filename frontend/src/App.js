@@ -4,6 +4,16 @@ import About from './pages/About';
 import Festivals from './pages/Festivals';
 import Navbar from './components/Navbar';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import {
+  Card,
+  Container,
+  Grid,
+  CardContent,
+  Typography,
+  Button,
+  TextField,
+  Box,
+} from '@mui/material';
 
 function App() {
   return (
