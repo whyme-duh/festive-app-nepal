@@ -26,7 +26,6 @@ function Festivals(){
         const fetchFestivals = async () =>{
             try{
                 const response = await axios.get("http://127.0.0.1:8000/api/festivals/");
-                console.log("Response", response);
                 setFestivals(response.data);
             }catch(error){
                 console.error("There is some error.", error);
@@ -91,7 +90,7 @@ function Festivals(){
             {festivals.map(festival =>(
                 <div key={festival.id} style={{border:'1px solid black', margin:'1em'}}>
                     <h2>{festival.name} Festival</h2>
-                    <p>{festival.description}</p>
+                    <p>{festival.sub_header}</p>
 
                 </div>
             ))}

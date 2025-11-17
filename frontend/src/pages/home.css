@@ -1,0 +1,32 @@
+.banner{
+    position: relative;
+}
+.festival-banner{
+    height: 50vh;
+    width:100%;
+
+}
+.banner-text{
+    position:absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transform: translateY(100%);
+    background-color: rgba(0, 0, 0, 0.084);
+}
+.banner-text h1{
+    font-size: 3em;
+    color: white;
+    font-weight: 900;
+}
+.banner-text p{
+    font-size: 1.5em;
+    color: white;
+}
+.upcoming-festivals{
+    margin-top: 2em;
+}
+.upcoming-festivals h1{
+    font-size: 1.5em;
+    font-weight: 900;
+}

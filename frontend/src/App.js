@@ -14,6 +14,7 @@ import {
   TextField,
   Box,
 } from '@mui/material';
+import FestivalDetailPage from './pages/FestivalDetailPage';
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path='/' element={<Home/>}/>
           <Route path='/festivals' element={<Festivals/>}/>
           <Route path='/about' element={<About/>}/>
+          <Route path='/festivals/:id' element={<FestivalDetailPage/>}/>
         </Routes>
       </div>
       
