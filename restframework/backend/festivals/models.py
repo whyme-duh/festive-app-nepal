@@ -16,9 +16,9 @@ class Festival(models.Model):
     
 
 class Day(models.Model):
-    day_number = models.CharField(max_length=10, null = True, blank = True)
+    day_number = models.CharField(max_length=100, null = True, blank = True)
     description = RichTextUploadingField()
-    festival = models.ForeignKey(Festival, on_delete= models.CASCADE)
+    festival = models.ForeignKey(Festival, on_delete= models.CASCADE, related_name='days')
 
     def __str__(self):
         return f'{self.day_number} of {self.festival}.' 

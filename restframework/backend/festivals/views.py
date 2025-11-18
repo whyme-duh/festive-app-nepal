@@ -11,3 +11,5 @@ class FestivalViewSet(viewsets.ModelViewSet):
 class DayFestivalViewSet(viewsets.ModelViewSet):
     queryset = Day.objects.all()
     serializer_class = DayFestivalSerializer
+
+

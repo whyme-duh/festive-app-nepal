@@ -15,6 +15,7 @@ import {
   Box,
 } from '@mui/material';
 import FestivalDetailPage from './pages/FestivalDetailPage';
+import DayDetailPage from './pages/DayDetailPage';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path='/festivals' element={<Festivals/>}/>
           <Route path='/about' element={<About/>}/>
           <Route path='/festivals/:id' element={<FestivalDetailPage/>}/>
+          <Route path='/festivals/:id/days/:dayId' element={<DayDetailPage/>}/>
         </Routes>
       </div>
       
