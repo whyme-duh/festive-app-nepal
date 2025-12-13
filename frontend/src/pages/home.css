@@ -1,6 +1,13 @@
 .banner{
     position: relative;
 }
+.searchBar{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: translateY(-150%);
+}
 .festival-banner{
     height: 50vh;
     width:100%;

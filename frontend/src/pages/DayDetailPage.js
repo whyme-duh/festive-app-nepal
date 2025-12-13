@@ -30,7 +30,7 @@ function DayDetailPage(){
     }, [id, dayId])
 
     if (error) return (
-        <Container sx={{ mt: 5 }}>
+        <Container maxWidth='lg' sx={{ mt: 5 }}>
             <Alert severity="error">{error}</Alert>
             <Button component={Link} to={`/festivals/${id}`} sx={{ mt: 2 }}>
                 Return to Festival
@@ -39,8 +39,15 @@ function DayDetailPage(){
     );
 
     return(<>
-    {days.day_number}
-    {parse(`${days.description}`)}
+    <Container maxWidth='lg' >
+        <Typography variant='h5' align='left' sx={{marginTop:'1em'}}>{days.day_number}</Typography>
+        <Typography variant='p' align='left'sx={{marginTop:'10em'}}>
+            {parse(`${days.description}`)}
+
+        </Typography>
+
+
+    </Container>
     </>);
 
 }

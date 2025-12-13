@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { 
-    Container, Typography, Box, Button, Paper, Chip, Card, Tab 
+    Container, Typography, Box, Button, Paper, Chip, Card, CardContent
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import EventIcon from '@mui/icons-material/Event';
@@ -39,12 +39,15 @@ function FestivalDetailPage() {
     if (!festival) return <Typography sx={{ p: 5 }}>Not found.</Typography>;
 
     return (
-        <Container maxWidth="md" sx={{ pb: 10 }}>
+        <Container maxWidth="lg" sx={{ pb: 10 }}>
             
 
             <Paper elevation={0} sx={{ mb: 4, bgcolor: 'transparent' }}>
-                <Typography variant="h3" component="h1" fontWeight="bold" sx={{ mt: 2 }}>
+                <Typography variant="h3" component="h1" fontWeight="bold" sx={{ mt: 2 }} align='left'>
                     {festival.name}
+                </Typography>
+                <Typography variant="p" component="p" fontWeight="bold" sx={{ mt: 2 }} align='left'>
+                    {festival.month_of_festival}
                 </Typography>
                 {festival.start_date && (
                     <Chip icon={<EventIcon />} label={festival.start_date} color="primary" variant="outlined" sx={{ mt: 1 }} />
@@ -52,25 +55,25 @@ function FestivalDetailPage() {
             </Paper>
 
             <Box>
-                <Typography >{parse(`${festival.description}`)}</Typography>
-                <Typography variant="h5" gutterBottom sx={{ mt: 3 }}>Main Rituals</Typography>
+                <Typography align='left'>{parse(`${festival.description}`)}</Typography>
                 
             </Box>
-
+            <Container maxWidth="lg" sx= {{display:'flex',  mt: 3 , flexDirection:'row',gap:'1em',justifyContent:'start', flexWrap:'wrap'}} >
+                
             {festival.days && festival.days.map((day) => (
-                <Box sx={{ animation: 'fadeIn 0.5s' }} component={Link} to={`/festivals/${festival.id}/days/${day.id}`}>
-                    <Typography variant="h4" gutterBottom color="primary">
+            <Card sx={{ animation: 'fadeIn 0.5s',width:'30%' }} component={Link} to={`/festivals/${festival.id}/days/${day.id}`}>
+                <CardContent sx={{}}>
+                    <img src="https://cdn-ildnegm.nitrocdn.com/KXxKXooeoKkfrapbonFlAAfUPSzqadeE/assets/images/optimized/rev-123fa1a/www.magicalnepal.com/wp-content/uploads/2024/12/Dashain-Festival-3.png" alt="" />
+                    <Typography>
                         {day.day_number}
                     </Typography>
-                </Box>
+                </CardContent>
+            </Card>
             ))}
+            </Container>
             
            
-            {festival.days && festival.days.map((day, index) => (
-                <Card>
-                    <Tab key={day.id} label={day.day_number || `Day ${index + 1}`} />
-                </Card>
-            ))}
+           
 
         </Container>
     );

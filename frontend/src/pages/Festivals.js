@@ -15,10 +15,8 @@ import FestivalIcon from '@mui/icons-material/Festival';
 
 function Festivals(){
 
-    const [festivals, setFestivals] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [newName, setnewName] = useState("");
-    const [newDesc, setnewDesc] = useState("");
+    const [festivals, setFestivals] = useState("");
 
 
     
@@ -36,21 +34,7 @@ function Festivals(){
         fetchFestivals();
     }, [])
 
-    const addFestival = async (e) =>{
-        e.preventDefault();
-        try{
-            const response = await axios.post("http://127.0.0.1:8000/api/festivals/", {
-                name: newName,
-                description: newDesc
-            });
-            setFestivals([...festivals, response.data]);
-            setnewName("");
-            setnewDesc("");
-
-        }catch(error){
-            console.error("Error while creating festival. Try again later!", error);
-        }
-    };
+  
 
     if(loading){
         return <Typography variant = "p">
@@ -70,22 +54,7 @@ function Festivals(){
                 </CardContent>
             </Card>
         </Container>
-        <Container maxWidth="200px" sx={{marginTop:'2em'}}>
-            <Box component="form" onSubmit={addFestival} sx={{mb:1, p:3,border:'1px solid black', borderRadius:'5px'}}>
-                <Typography variant='p'>Add New Festival</Typography>
-                <Grid container spacing={2} alignItems="center">
-                    <Grid item xs={12} sm={5}>
-                        <TextField fullWidth
-                        label="Festival Name" variant="outlined" value={newName} onChange={(e) => setnewName(e.target.value)} required></TextField>
-                    </Grid>
-                    <Grid item xs={12} sm={5}>
-                        <TextField fullWidth
-                        label="Festival Descripption" variant="outlined" value={newDesc} onChange={(e) => setnewDesc(e.target.value)} required></TextField>
-                    </Grid>
-                    <Button type='submit'>Add</Button>
-                </Grid>
-            </Box>
-        </Container>
+      
         <div className="festival-list">
             {festivals.map(festival =>(
                 <div key={festival.id} style={{border:'1px solid black', margin:'1em'}}>
